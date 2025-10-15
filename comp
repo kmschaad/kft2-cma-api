@@ -1,0 +1,26 @@
+from flask import Flask, request, jsonify
+app = Flask(__name__)
+
+@app.route("/cma", methods=["POST"])
+def cma():
+    body = request.get_json()
+    subject = body.get("subject", {})
+    return jsonify({
+        "subject": subject,
+        "comps": [
+            {"address": "123 Test St", "price": 500000, "status": "Sold",
+             "gla_sqft": 2400, "distance_mi": 0.3,
+             "adjustments": [{"factor":"GLA","amount":-10000,"note":"Smaller house"}],
+             "net_adjusted_price":490000,"weight":0.8}
+        ],
+        "valuation": {
+            "low": 480000, "likely": 495000, "high": 510000,
+            "confidence": 0.8, "recommended_list_price": 499000,
+            "notes": "Prices in this area have risen 3% in 6 months."
+        },
+        "disclaimers": [
+            "Not an appraisal. For CMA use only."
+        ]
+    })
+
+app.run(host="0.0.0.0", port=8080)
